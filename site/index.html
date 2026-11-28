@@ -1,0 +1,1513 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="國高中機器人與具身 AI 自主學習計畫"><title>My Little Robot Lab · 機器人學習研究誌</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="topbar"><strong>My Little Robot Lab</strong><button id="menu" aria-expanded="false" aria-controls="sidebar">☰ 導覽</button></header>
+<aside class="side" id="sidebar"><a class="brand" href="#home">My Little<br>Robot Lab.</a><div class="eyebrow">Learning through curiosity</div><nav aria-label="章節導覽"><a href="#home">首頁</a><a href="#routes">五條學習路線</a><a href="#lab">互動實驗室</a><a href="#topics">研究題目選擇器</a><a href="#tasks">TODO Dashboard</a><a href="#overview">總計畫</a><a href="#media">機器人電影院</a><a href="#robots">機器人圖鑑與 BOM</a><a href="#curriculum">學習計畫與教案</a><a href="#simulation">模擬器研究</a><a href="#roadmap">六個月技術路線</a><a href="#research-doc">研究題庫文件</a><a href="#portfolio">升學與安全</a><a href="#experiment-doc">結案模板</a><a href="#todo-doc">TODO 文件</a><a href="#versions">版本紀錄</a><a href="#maintain">維護指南</a></nav><small>v0.1.0 · 研究草案<br>2026.11.28</small></aside>
+<main><section id="home" class="searchable" data-title="首頁"><div class="hero"><div><div class="eyebrow">A FIELD GUIDE TO ROBOTICS / 01</div><h1>從一隻可愛的機器鴨，<br>開始學機器人。</h1><p class="lead">看見、好奇、動手、理解。給國中生與高中生的自主學習實驗室，從第一個動作到自己的科學研究。</p><div class="actions"><a class="button primary" href="#routes">選擇學習路線</a><a class="button" href="#media">看中文影片</a></div></div><svg viewBox="0 0 300 300" role="img" aria-label="原創插畫：一隻黃色機器鴨"><circle cx="152" cy="143" r="121" fill="#efe2c6"/><ellipse cx="151" cy="269" rx="103" ry="13" fill="#d3c5aa"/><path d="M113 188l-15 59m82-59 18 59" stroke="#565e59" stroke-width="16" stroke-linecap="round"/><path d="M64 252q18-27 51-13l13 15zM166 253q18-25 47-15l16 15z" fill="#d88942" stroke="#453d30" stroke-width="3"/><ellipse cx="145" cy="160" rx="74" ry="57" fill="#fffaf0" stroke="#453d30" stroke-width="3"/><ellipse cx="114" cy="166" rx="31" ry="38" fill="#e7dbc5" stroke="#453d30" stroke-width="2" transform="rotate(-22 114 166)"/><rect x="146" y="80" width="32" height="49" rx="8" fill="#7e8a7b" stroke="#453d30" stroke-width="3"/><ellipse cx="164" cy="72" rx="57" ry="49" fill="#e9b94e" stroke="#453d30" stroke-width="3"/><ellipse cx="181" cy="62" rx="8" ry="13" fill="#3c3932"/><circle cx="183" cy="57" r="3" fill="#fff"/><path d="M199 76q29-11 57 5-22 22-59 7z" fill="#d88942" stroke="#453d30" stroke-width="3"/><circle cx="159" cy="110" r="5" fill="#a64c34"/><path d="M39 44l7 13 15 3-13 7-3 15-7-13-15-3 13-7z" fill="#a64c34"/><text x="150" y="290" text-anchor="middle" font-size="11" fill="#68665d">原創教學插畫・非官方機型圖</text></svg></div><div class="note">研究草案：未完成實機驗證、影片逐部審查或學生試教。價格是歷史估算；外部連結需核對。小小白供電尚有安全阻擋。</div><div class="cards"><div class="tile"><span class="eyebrow">01 / LEARN</span><h3>五條路線</h3><p>不必每個人走同樣的路。</p><a href="#routes">選擇我的方向 →</a></div><div class="tile"><span class="eyebrow">02 / MAKE</span><h3>先動手再理解</h3><p>第一堂就能完成的小挑戰。</p><a href="#lab">開啟互動教材 →</a></div><div class="tile"><span class="eyebrow">03 / EXPLORE</span><h3>32 個研究題目</h3><p>從摩擦力到 AI 訓練。</p><a href="#topics">探索題庫 →</a></div></div><label for="search"><strong>搜尋研究資料</strong></label><br><input class="search" id="search" type="search" placeholder="例如：摩擦、SO-101、BOM、面試" autocomplete="off"><div id="results" aria-live="polite"></div></section>
+<section id="routes" class="searchable" data-title="五條學習路線"><div class="eyebrow">01 / Learning paths</div><h2>每一種興趣，都是起點。</h2><p>選擇路線，完成一個小任務就勾選。進度只保存在本機瀏覽器。</p><div class="filters" id="route-filters"><button class="filter" data-route="all" aria-pressed="true">全部</button><button class="filter" data-route="junior" aria-pressed="false">國中入門</button><button class="filter" data-route="senior" aria-pressed="false">高中研究</button></div><div class="cards" id="route-cards"></div><a href="#curriculum">查看八堂教案與 18 週計畫 →</a></section>
+<section id="lab" class="searchable" data-title="互動實驗室"><div class="eyebrow">02 / Hands-on lab</div><h2>把好奇變成一個小實驗。</h2><div class="lab-grid"><div class="tile"><h3>關節控制</h3><p class="meta">2D 角度示意，不是物理模擬或實機控制。</p><svg viewBox="0 0 310 240" role="img" aria-label="可以改變頭部與嘴巴角度的示意鴨子"><ellipse cx="150" cy="222" rx="86" ry="9" fill="#ded4c0"/><path d="M116 164l-10 45m75-45 11 45" stroke="#676c62" stroke-width="14"/><rect x="75" y="207" width="55" height="14" rx="6" fill="#d88942"/><rect x="170" y="207" width="55" height="14" rx="6" fill="#d88942"/><ellipse cx="149" cy="143" rx="62" ry="44" fill="#efe5d2" stroke="#665b48" stroke-width="2"/><rect x="141" y="80" width="25" height="32" rx="5" fill="#7e8a7b"/><g id="duck-head"><ellipse cx="154" cy="62" rx="48" ry="40" fill="#e9b94e" stroke="#665b48" stroke-width="2"/><ellipse cx="170" cy="55" rx="8" ry="12" fill="#282722"/><path d="M187 67q27-8 52 8-18 11-53 4z" fill="#d88942" stroke="#665b48" stroke-width="2"/><g id="duck-mouth"><path d="M186 79h49q-16 16-49 7z" fill="#d88942" stroke="#665b48" stroke-width="2"/></g></g><circle cx="154" cy="101" r="5" fill="#a64c34"/></svg><div class="controls"><label for="head">頭部角度 <output id="head-val">0°</output></label><input id="head" type="range" min="-45" max="45" value="0"><label for="mouth">嘴巴角度 <output id="mouth-val">0°</output></label><input id="mouth" type="range" min="0" max="35" value="0"><div class="actions"><button data-pose="20,0">低頭</button><button data-pose="-20,20">抬頭</button><button data-pose="0,0">回正</button></div></div></div><div class="tile"><h3>採購試算</h3><p class="meta">前期規劃中值，非即時報價。學習與安全優先。</p><div id="budget"></div><div class="stat" id="budget-total" aria-live="polite"></div><a href="#robots">完整 BOM、購買連結及限制 →</a></div></div><div class="tile"><h3>摩擦係數與行走成功率</h3><p>填入你實際做出的數據。空白代表未測，不是零。此工具只計算與畫圖，不執行物理模擬。</p><div class="bars" id="bars" aria-label="成功率長條圖"></div><div class="table-wrap"><table><thead><tr><th>摩擦係數</th><th>有效試驗數</th><th>成功數</th><th>成功率</th></tr></thead><tbody id="trials"></tbody></table></div><div class="actions"><button id="csv">下載 CSV</button><button id="clear-experiment">清空數據</button><a class="button" href="#experiment-doc">研究設計</a></div><p id="trial-error" role="status" class="meta"></p></div></section>
+<section id="topics" class="searchable" data-title="研究題目選擇器"><div class="eyebrow">03 / Research notebook</div><h2>挑一個你真的想知道的問題。</h2><p>32 個候選題目，選定一個再開始。研究方法皆是初步構想。</p><label for="group">依研究領域篩選</label> <select id="group" class="search"><option value="all">全部領域</option></select><div id="topic-list" class="cards"></div><div class="actions"><button id="export-topics">下載所選題目 Markdown</button><a href="#research-doc">完整題庫文件</a></div></section>
+<section id="tasks" class="searchable" data-title="TODO Dashboard"><div class="eyebrow">04 / Project backlog</div><h2>讓研究持續前進。</h2><p>這裡的勾選是個人追蹤，不代表正式驗收。repo 狀態需要證據及 PR 更新。</p><div id="task-progress" aria-live="polite"></div><div class="progress"><span id="task-bar" style="width:0%"></span></div><div class="filters" id="task-filters"><button class="filter" data-priority="all" aria-pressed="true">全部</button><button class="filter" data-priority="P0" aria-pressed="false">P0 優先</button><button class="filter" data-priority="P1" aria-pressed="false">P1</button><button class="filter" data-priority="P2" aria-pressed="false">P2</button></div><div id="task-list" class="cards"></div><div class="actions"><button id="export-progress">下載個人進度 JSON</button><a href="#todo-doc">正式 TODO 文件</a></div></section>
+<section class="doc searchable" id="overview" data-title="總計畫"><div class="eyebrow">RESEARCH NOTES / 01</div><p class="meta"><a href="sources/docs/MASTER_PLAN.md">原始 Markdown ↗</a> · 研究草案</p><h2>總計畫：從好奇到創造</h2>
+<p><strong>目標</strong>：讓國中、高中學生從可愛機器人的動作開始，自然學到 STEM 與 AI，最後完成自己能解釋、重現的研究。不是要求每人六個月成為工程師。</p>
+<h2>研究決策</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>決策</th>
+  <th>原因</th>
+  <th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MicroDuck 為共同入口</td>
+  <td>動作與表情可建立興趣</td>
+  <td>建議，待試教</td>
+</tr>
+<tr>
+  <td>Simulation First + 實機早期展示</td>
+  <td>避免卡在安裝或組裝；有可見成果</td>
+  <td>建議</td>
+</tr>
+<tr>
+  <td>五條可切換路線</td>
+  <td>尊重學生興趣與程度</td>
+  <td>規劃</td>
+</tr>
+<tr>
+  <td>MuJoCo 為主要物理引擎</td>
+  <td>多個雙足與機械臂專案有相關模型</td>
+  <td>待逐一執行</td>
+</tr>
+<tr>
+  <td>預算其次，成熟度優先</td>
+  <td>可先用正常工作的硬體，再做 DIY</td>
+  <td>待採購確認</td>
+</tr>
+<tr>
+  <td>一學期只選一個正式研究題目</td>
+  <td>避免課業與專題負荷過大</td>
+  <td>建議</td>
+</tr>
+<tr>
+  <td>升學成果來自真實紀錄</td>
+  <td>學生須能解釋個人貢獻、失敗與限制</td>
+  <td>原則</td>
+</tr>
+</tbody>
+</table></div>
+<h2>教學架構</h2>
+<p>先看影片 → 操作 → 小成功 → 觀察 → 提問 → 學原理 → 改一個變因 → 驗證 → 分享。</p>
+<p>建議每堂課 70% 易成功、20% 有挑戰、10% 自由探索；比例是初始設計，不是已證實的最佳值。前四週每週兩次、每次 45–60 分鐘，可按學生回饋調整。教師預先安裝環境並準備離線示範；學生的學習時間不應耗在 CUDA 或套件問題上。</p>
+<h2>平台選擇</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>平台</th>
+  <th>教育價值</th>
+  <th>初期方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MicroDuck</td>
+  <td>表情、雙足、RL</td>
+  <td>網頁、預訓練模型、成熟實機</td>
+</tr>
+<tr>
+  <td>micro:bit／ESP32</td>
+  <td>感測、韌體、控制</td>
+  <td>MakeCode／Wokwi、單關節</td>
+</tr>
+<tr>
+  <td>兩輪小車</td>
+  <td>PID、導航</td>
+  <td>現成套件、Gazebo</td>
+</tr>
+<tr>
+  <td>SO-101</td>
+  <td>抓取、運動學、模仿學習</td>
+  <td>模擬後主從臂</td>
+</tr>
+<tr>
+  <td>Reachy Mini</td>
+  <td>語音、視覺、人機互動</td>
+  <td>應用專題</td>
+</tr>
+<tr>
+  <td>Open Duck Mini／MicroDuck 改版</td>
+  <td>CAD、致動器、步態</td>
+  <td>DIY 選修</td>
+</tr>
+<tr>
+  <td>小小白</td>
+  <td>全身控制、滑輪、Sim-to-Real</td>
+  <td>進階模擬</td>
+</tr>
+<tr>
+  <td>LeKiwi／XLeRobot／HopeJR</td>
+  <td>移動、操作、整合</td>
+  <td>進階選修</td>
+</tr>
+</tbody>
+</table></div>
+<h2>成功標準與退出機制</h2>
+<p>第一堂能操作一個動作；第四週能說明至少一個物理或控制概念；第八週完成一個小作品；一學期完成一個可重複的實驗與報告。若實機故障，退回模擬或單關節，保留原研究問題。不強制完成完整雙足、不以硬體價格評分。</p>
+<h2>六個月與一學期</h2>
+<p>六個月是研究資源路線；18 週是可執行的學生專題。兩者不是同時必修。詳細見學習計畫。學校實際課程、申請年度、科展規則需另查。</p>
+<h2>證據標記</h2>
+<ul>
+<li><strong>來源</strong>：上游公開文件或影片連結，並非已在本地執行。</li>
+<li><strong>估算</strong>：前期研究預算，不是報價。</li>
+<li><strong>規劃</strong>：本計畫提出的課程或研究方法。</li>
+<li><strong>待驗證</strong>：尚未操作、核對型號、確認連結或取得實測。</li>
+<li><strong>實測</strong>：須附日期、版本、原始數據、環境與重現步驟。本版沒有實測研究成果。</li>
+</ul>
+</section>
+<section class="doc searchable" id="media" data-title="機器人電影院"><div class="eyebrow">RESEARCH NOTES / 02</div><p class="meta"><a href="sources/docs/learning/MEDIA.md">原始 Markdown ↗</a> · 研究草案</p><h2>機器人電影院：中文優先</h2>
+<p>以下來自前期對話的候選資源，<strong>尚未在本版逐部播放或核對字幕、年齡適用性、可用地區及連結</strong>。教師先檢查再排入課程，不宣稱每段影片皆已審查。外站可能需要帳號或地區支援。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>資源</th>
+  <th>語言／用途</th>
+  <th>狀態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://pollen-robotics.com/microduck/">MicroDuck 官方展示網站</a></td>
+  <td>官方展示</td>
+  <td>待操作</td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1UMtB6bEMu/">MicroDuck 中文候選影片</a></td>
+  <td>動機</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://www.youtube.com/watch?v=1r8SHxdpuV8">機器鴨站起來候選影片</a></td>
+  <td>前期列為中文</td>
+  <td>待核對</td>
+</tr>
+<tr>
+  <td><a href="https://www.youtube.com/watch?v=reiTh7K4KSc">MicroDuck 官方展示候選影片</a></td>
+  <td>動作觀察</td>
+  <td>待核對</td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1aK2TBsEsh">Open Duck Mini 雙足實戰候選</a></td>
+  <td>中文進階</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1LPCwB6EBc/">機器人開發全流程候選</a></td>
+  <td>中文進階</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://www.bilibili.com/video/BV1uUbG6FEfb/">帆哥 MicroDuck 製作候選影片</a></td>
+  <td>中文組裝</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/AI-FanGe/Microduck-build-tutorial">帆哥 MicroDuck 文件</a></td>
+  <td>中文組裝</td>
+  <td>待核對</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate">小小白滑輪專案</a></td>
+  <td>中文專案</td>
+  <td>上游入口</td>
+</tr>
+<tr>
+  <td><a href="https://microduck.cafe/zh">MicroDuck 中文指南</a></td>
+  <td>社群文章</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://microduckrobot.org/zh-hant/resources/">MicroDuck 中文資源導航</a></td>
+  <td>社群文章</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://microduck-robot.com/zh-tw/guides/lerobot-so101-tutorial/">SO-101 中文候選教學</a></td>
+  <td>社群文章</td>
+  <td>待審查</td>
+</tr>
+<tr>
+  <td><a href="https://makecode.microbit.org/">MakeCode</a></td>
+  <td>可直接體驗</td>
+  <td>官方入口</td>
+</tr>
+<tr>
+  <td><a href="https://www.microbit.org/zh-tw/projects/make-it-code-it/get-silly/">micro:bit 中文趣味專題</a></td>
+  <td>國中</td>
+  <td>官方入口</td>
+</tr>
+<tr>
+  <td><a href="https://market.cloud.edu.tw/list/microbit.jsp">教育大市集 micro:bit</a></td>
+  <td>台灣教案</td>
+  <td>待核對</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/brucechou1983/reachy_mini_conversation_app_zh-TW">Reachy Mini 繁體中文陪讀</a></td>
+  <td>跨領域</td>
+  <td>待核對</td>
+</tr>
+</tbody>
+</table></div>
+<h2>播放順序</h2>
+<p>先 3–5 分鐘可愛動作，再提問「你想讓它學什麼？」；看一段製作或 AI 影片，立即做一個小任務。第一堂不要看長篇安裝教學。若影片失效，用官方首頁或 GitHub 的展示替代。</p>
+<h2>影音審查欄位</h2>
+<p>記錄標題、網址、作者、語言、實際播放長度、推薦時間段、關鍵概念、年齡適用、廣告或不當內容、授權、最後核對日期及替代資源。公開 repo 只保存連結和原創摘要，不下載或重刊第三方影片。</p>
+</section>
+<section class="doc searchable" id="robots" data-title="機器人圖鑑與 BOM"><div class="eyebrow">RESEARCH NOTES / 03</div><p class="meta"><a href="sources/docs/research/ROBOTS_BOM.md">原始 Markdown ↗</a> · 研究草案</p><h2>機器人圖鑑與 Master BOM（初步調查）</h2>
+<p>價格均為前期研究的規劃估算（NT$），未重新查價、未含運稅；不可當作下單清單。不同版本不相容時不可混搭。學生優先使用可靠整機或預先驗證的套件。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>平台</th>
+  <th>核心知識</th>
+  <th style="text-align:right">預算</th>
+  <th>優先級</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>micro:bit／ESP32 電子平台</td>
+  <td>感測、事件、控制</td>
+  <td style="text-align:right">1,170–2,390（ESP32 套件估算）</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>兩輪小車</td>
+  <td>PID、Encoder、導航</td>
+  <td style="text-align:right">1,670–3,400</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>SO-101 主從雙臂</td>
+  <td>FK/IK、模仿學習</td>
+  <td style="text-align:right">6,700–14,200（依套件）</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>MicroDuck 原版</td>
+  <td>雙足、表情、RL</td>
+  <td style="text-align:right">US$399 前期預購參考</td>
+  <td>P0</td>
+</tr>
+<tr>
+  <td>MicroDuck Replica／OpenMicroDuck</td>
+  <td>CAD、步態、DIY</td>
+  <td style="text-align:right">12,000–15,000</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>XGO-Duck</td>
+  <td>雙足、RL</td>
+  <td style="text-align:right">套件約 11,264 起，另主控</td>
+  <td>P2</td>
+</tr>
+<tr>
+  <td>Open Duck Mini V2</td>
+  <td>STS3215 雙足</td>
+  <td style="text-align:right">目標 US$400 以下，待核對</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>小小白</td>
+  <td>20 自由度、滑輪、RL</td>
+  <td style="text-align:right">約 20,000–25,000（待修正）</td>
+  <td>P2</td>
+</tr>
+<tr>
+  <td>Reachy Mini</td>
+  <td>語音、視覺、人機互動</td>
+  <td style="text-align:right">待查</td>
+  <td>P1</td>
+</tr>
+<tr>
+  <td>LeKiwi／XLeRobot</td>
+  <td>移動抓取／雙臂</td>
+  <td style="text-align:right">待查</td>
+  <td>P2/P3</td>
+</tr>
+<tr>
+  <td>HopeJR、ESP32 球形機器人、AI 農夫</td>
+  <td>全身控制／移動／環境</td>
+  <td style="text-align:right">待查</td>
+  <td>選修</td>
+</tr>
+</tbody>
+</table></div>
+<h2>基礎電子與兩輪車</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>零件</th>
+  <th style="text-align:right">數量</th>
+  <th style="text-align:right">預算 NT$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ESP32-S3 N16R8</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">300–500</td>
+</tr>
+<tr>
+  <td>MB102 麵包板</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">80–120</td>
+</tr>
+<tr>
+  <td>杜邦線、R/LED/C、按鈕</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">190–380</td>
+</tr>
+<tr>
+  <td>MPU6050</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">60–120</td>
+</tr>
+<tr>
+  <td>VL53L0X</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">100–200</td>
+</tr>
+<tr>
+  <td>SG90</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">60–120</td>
+</tr>
+<tr>
+  <td>邏輯分析儀、電表、USB 線</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">480–950</td>
+</tr>
+<tr>
+  <td>JGA25-370 encoder 馬達</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">400–800</td>
+</tr>
+<tr>
+  <td>馬達驅動器（依堵轉電流選擇）</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">150–350</td>
+</tr>
+<tr>
+  <td>車輪、支架、萬向輪、底盤</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">340–700</td>
+</tr>
+<tr>
+  <td>電池與充電器、DC/DC</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">500–1,000</td>
+</tr>
+<tr>
+  <td>循線、開關、保險絲、螺絲</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">280–550</td>
+</tr>
+</tbody>
+</table></div>
+<p>底盤、馬達座、感測器座可列印或買現成件；前期的自製車是建議架構，非已驗證的單一車款。採購入口：<a href="https://www.icshop.com.tw/">iCShop</a>、<a href="https://www.sconline.com.tw/">祥昌</a>、露天、淘寶。電池及電源需成人確認。</p>
+<h2>SO-101（V1）</h2>
+<p><a href="https://github.com/TheRobotStudio/SO-ARM100">上游 SO-ARM100/101</a> · <a href="https://huggingface.co/docs/lerobot/so101">LeRobot 文件</a> · <a href="https://wiki.seeedstudio.com/lerobot_so100m/">Seeed 教學</a> · <a href="https://www.waveshare.net/wiki/SO-ARM100/101">Waveshare</a></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>零件</th>
+  <th style="text-align:right">數量</th>
+  <th>預算／說明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>STS3215 C001 / C044 / C046</td>
+  <td style="text-align:right">7 / 2 / 3（標準）</td>
+  <td>7.4V，依減速比位置指定</td>
+</tr>
+<tr>
+  <td>Pro 版本</td>
+  <td style="text-align:right">C001 ×1、C044 ×2、C046 ×3、C018 ×6</td>
+  <td>C018 follower 12V；不可混用電源</td>
+</tr>
+<tr>
+  <td>USB bus servo adapter</td>
+  <td style="text-align:right">2</td>
+  <td>300–700</td>
+</tr>
+<tr>
+  <td>電源</td>
+  <td style="text-align:right">2</td>
+  <td>550–900</td>
+</tr>
+<tr>
+  <td>馬達線、USB 資料線、夾具、五金</td>
+  <td style="text-align:right">一組</td>
+  <td>520–1,100</td>
+</tr>
+<tr>
+  <td>UVC 相機</td>
+  <td style="text-align:right">2</td>
+  <td>800–1,600（選配）</td>
+</tr>
+<tr>
+  <td>PLA</td>
+  <td style="text-align:right">1 kg</td>
+  <td>350–600</td>
+</tr>
+</tbody>
+</table></div>
+<p>台灣前期參考： <a href="https://www.icshop.com.tw/zh-hant/products/388330300045">Waveshare SE 不含列印 6,709</a>、<a href="https://www.icshop.com.tw/zh-hant/products/388330300062">含列印 9,609</a>、<a href="https://robotkingdom.com.tw/product/so-arm101-ai-arm-kit-pro/">Seeed Pro 9,975</a>、<a href="https://robotkingdom.com.tw/product/so-arm101-3d-parts/">列印件 2,310</a>、<a href="https://robotkingdom.com.tw/product/so-arm101-ai-arm-kit-pro-3d-assembly/">組裝 14,175</a>。Pro 不含列印加獨立列印件為 12,285；價格需重新確認。中國參考 <a href="https://item.taobao.com/item.htm?id=712179366565">馬達</a>、<a href="https://detail.tmall.com/item.htm?id=738817173460">控制板</a>、<a href="https://item.taobao.com/item.htm?id=957685951340">套件</a>。</p>
+<p>列印主從雙臂前期清單：Base_motor_holder_SO101、Base_SO101、Motor_holder_SO101_Base、Motor_holder_SO101_Wrist、Under_arm_SO101、Upper_arm_SO101、Rotation_Pitch_SO101、Wrist_Roll_Pitch_SO101 各臂各 1；WaveShare_Mounting_Plate_SO101 各臂 2；leader 加 Handle、Trigger、Wrist_Roll；follower 加 Moving_Jaw、Wrist_Roll_Follower。這份清單與前期 23 件總數描述不完全一致，<strong>以鎖定上游 commit 的實際 STL/3MF 與 BOM 重新點件為準</strong>，不預先承諾件數。材料、填充、列印時間由上游及切片決定。</p>
+<h2>小小白（V2）</h2>
+<p><a href="https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate">原始專案</a> · <a href="https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate/blob/main/BOM.md">原始 BOM</a> · <a href="https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate/blob/main/mjlab_xiaoxiaobai/README.md">訓練文件</a></p>
+<p>前期摘要：30 cm、20 DOF、XL330 ×20、Pi Zero 2 W、OpenRB-150、XIAO ESP32S3 Sense、BMI088、MuJoCo/MjLab/ONNX；精確型號與控制頻率待核實。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>零件</th>
+  <th style="text-align:right">數量</th>
+  <th style="text-align:right">預算 NT$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>XL330（M288-T 暫估）</td>
+  <td style="text-align:right">20</td>
+  <td style="text-align:right">15,300–17,600</td>
+</tr>
+<tr>
+  <td>OpenRB-150</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">800–920</td>
+</tr>
+<tr>
+  <td>Raspberry Pi Zero 2 W + SD</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">759–859</td>
+</tr>
+<tr>
+  <td>BMI088 + XIAO ESP32S3 Sense</td>
+  <td style="text-align:right">各1</td>
+  <td style="text-align:right">799–1,139</td>
+</tr>
+<tr>
+  <td>LCD、MAX98357、喇叭</td>
+  <td style="text-align:right">各1</td>
+  <td style="text-align:right">230–480</td>
+</tr>
+<tr>
+  <td>電池、充電、降壓、開關、安全預留</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">800–1,730</td>
+</tr>
+<tr>
+  <td>軸承、螺絲、線材及防滑</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">630–1,330</td>
+</tr>
+<tr>
+  <td>PLA 主體、惰輪、滑輪鞋</td>
+  <td style="text-align:right">一組</td>
+  <td style="text-align:right">240–510</td>
+</tr>
+</tbody>
+</table></div>
+<p>前期約 19,558–24,568 的總預算為估算，並非完整報價。可先買 1–2 顆單關節驗證，再決定完整機體。<a href="https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/">XL330 官方規格</a> · <a href="https://emanual.robotis.com/docs/en/parts/controller/openrb-150/">OpenRB 官方規格</a> · <a href="https://en.robotis.com/">ROBOTIS 商店</a> · <a href="https://idminer.com.tw/">採智科技</a> · <a href="https://piepie.com.tw/">台灣樹莓派</a>。</p>
+<p><strong>安全阻擋：</strong> 前期發現原始設計的 2S 電池（滿電 8.4V）與 XL330-M288-T 官方工作電壓 3.7–6V 不一致。20 顆馬達的供電電流也需確認。不得依未驗證接線圖直接通電；需成人工程審查穩壓、電流分支、過流保護、共地及電池保護。此處不提供可施工電路。</p>
+<p>列印候選：主體 25 件（軀幹 3、頭部 4、手臂 6、腿 12）、惰輪舵盤 4、滑輪鞋 1 套；前期 CAD 重量估約 497.5g，非切片實重。上游提供 3MF、Rhino 3DM；PLA、0.4 mm、0.2 mm、15% 填充、5 盤為前期記錄，正式依檔案確認。重量與慣量不可任意改動。</p>
+<h2>MicroDuck 家族（V3）</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>版本</th>
+  <th>馬達</th>
+  <th>上游</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Pollen 原版</td>
+  <td>XL330 系列（前期摘要 15 顆；子型號待查）</td>
+  <td><a href="https://github.com/pollen-robotics/microduck">MicroDuck</a></td>
+</tr>
+<tr>
+  <td>Replica</td>
+  <td>Feetech HD-1910 或 XL330，依版本</td>
+  <td><a href="https://github.com/fanhao375/microduck-replica">Replica</a> · <a href="https://github.com/fanhao375/microduck-replica-cad">CAD</a></td>
+</tr>
+<tr>
+  <td>OpenMicroDuck</td>
+  <td>HD-1910-C001 ×15</td>
+  <td><a href="https://github.com/JoyandAI/OpenMicroDuck">JoyandAI</a></td>
+</tr>
+<tr>
+  <td>XGO-Duck</td>
+  <td>HD1910M（待核對）</td>
+  <td><a href="https://github.com/LuwuDynamics/xgoduck_hardware">硬體</a></td>
+</tr>
+<tr>
+  <td>Open Duck Mini V2</td>
+  <td>STS3215（前期 14 顆，待核對）</td>
+  <td><a href="https://github.com/apirrone/Open_Duck_Mini/tree/v2">Open Duck Mini</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://store.pollen-robotics.com/products/microduck">原廠商店</a> 的 US$399 為前期參考預購價，台灣供貨、運送、稅費尚未確認。原版前期摘要 25 cm、約 800g、腿10/頭頸4/嘴1 DOF，須按現行型號確認。</p>
+<h3>OpenMicroDuck 參考 BOM</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>零件</th>
+  <th style="text-align:right">數量</th>
+  <th style="text-align:right">人民幣參考單價</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>HD-1910-C001</td>
+  <td style="text-align:right">15</td>
+  <td style="text-align:right">118</td>
+</tr>
+<tr>
+  <td>Radxa ZERO 3W 2GB</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">309</td>
+</tr>
+<tr>
+  <td>microSD 64GB</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">60–100</td>
+</tr>
+<tr>
+  <td>Zero Robot HAT</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">228</td>
+</tr>
+<tr>
+  <td>LSM6DSV16X IMU 轉接板</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">158</td>
+</tr>
+<tr>
+  <td>6700K 軸承</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">2</td>
+</tr>
+<tr>
+  <td>ET2216 軸承</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">3.5</td>
+</tr>
+<tr>
+  <td>7.4V 3500mAh 電池</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">48.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上按歷史規劃匯率 4.5 約 NT$11,783–11,963，再加 IMX219 相機、音訊、M2 自攻螺絲、馬達線、PLA/TPU、充電及保護，整機約 13,000–15,000。參考 <a href="https://github.com/JoyandAI/OpenMicroDuck/blob/main/README.md#bom">上游 BOM</a>；以作者指定商品為準。頭、嘴、頸、外殼、大腿、小腿、腳掌與可選滑輪鞋需要列印。PLA/TPU 依上游；XL330 與 HD-1910 版 CAD 不可直接混用。</p>
+<h2>BOM 共用策略</h2>
+<p>STS3215：SO-101 與 Open Duck Mini 有共用潛力；XL330：小小白與 MicroDuck 原版；HD-1910：多個鴨子改版。不同電壓、齒比、韌體、尺寸、通訊協定及接頭不可假設相容。PLA、TPU、部分螺絲、熱縮管、工具可以共用；軸承規格及牙型須逐項確認。馬達替代需重新標定與訓練，不能直接共用 ONNX。</p>
+<p>採購順序：先模擬與展示 → 鎖定版本 → 核對 BOM/電源/台灣到貨 → 單關節 → 正常整機 → DIY。價格不是首要決策；優先考量可靠性、中文教材、備件、難度及安全。其他專案入口：<a href="https://github.com/SIGRobotics-UIUC/LeKiwi">LeKiwi</a>、<a href="https://github.com/Vector-Wangel/XLeRobot">XLeRobot</a>、<a href="https://github.com/AI-FanGe/A-Ball-Robot-based-on-Esp32">球形機器人候選</a>、<a href="https://github.com/pollen-robotics/reachy_mini">Reachy Mini</a>。</p>
+</section>
+<section class="doc searchable" id="curriculum" data-title="學習計畫與教案"><div class="eyebrow">RESEARCH NOTES / 04</div><p class="meta"><a href="sources/docs/learning/CURRICULUM.md">原始 Markdown ↗</a> · 研究草案</p><h2>五條學習路線與教案</h2>
+<p>國中可以從圖形化程式與實體互動開始，高中可進入 Python、物理模擬及科學實驗。允許跨路線選修，不以年級限制興趣。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>路線</th>
+  <th>適合</th>
+  <th>八個階段（由易到難）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A 由淺入深</td>
+  <td>零基礎、國中</td>
+  <td>MakeCode 笑臉 → 按鈕 → 加速度 → servo → 距離感測 → 小車避障 → Python → MicroDuck</td>
+</tr>
+<tr>
+  <td>B 深入淺出</td>
+  <td>喜歡機器鴨、遊戲</td>
+  <td>模擬操作 → 頭嘴關節 → 走路 → 動作序列 → 重心 → 摩擦 → 預訓練策略 → Reward</td>
+</tr>
+<tr>
+  <td>C 創客製造</td>
+  <td>設計、模型、LEGO</td>
+  <td>角色設計 → CAD → 外殼 → 列印量測 → 單關節 → 腿或手臂 → 材料公差 → 展示</td>
+</tr>
+<tr>
+  <td>D AI 科學</td>
+  <td>高中、數學、物理</td>
+  <td>Python 繪圖 → MuJoCo → 預訓練策略 → 摩擦 → 質量 → MjLab → Reward → Sim-to-Real</td>
+</tr>
+<tr>
+  <td>E 生活應用</td>
+  <td>跨領域、語言、環境</td>
+  <td>生活痛點 → 使用者需求 → 選平台 → 原型 → 感測 → 行為 → 測試 → 展示</td>
+</tr>
+</tbody>
+</table></div>
+<h2>前四週八堂課（建議 45–60 分鐘）</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>堂</th>
+  <th>先玩</th>
+  <th>核心知識</th>
+  <th>最低成功條件</th>
+  <th>額外挑戰／備援</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>看影片，選喜歡角色</td>
+  <td>人機互動</td>
+  <td>操作一個動作、取名字</td>
+  <td>線上不可用則看示範、紙上設計</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>設計招呼</td>
+  <td>動作序列</td>
+  <td>排出三個姿勢</td>
+  <td>錄影，或用本網站關節示意</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>自己動手肘與膝蓋</td>
+  <td>自由度、角度</td>
+  <td>解釋一個關節</td>
+  <td>量測角度</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>控制單顆馬達</td>
+  <td>指令、回饋</td>
+  <td>可重複到達指定姿勢</td>
+  <td>成人先接線，失敗用模擬</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>MakeCode 表情</td>
+  <td>條件與事件</td>
+  <td>按鈕觸發不同表情</td>
+  <td>防止重複觸發</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>有人靠近就招呼</td>
+  <td>感測、門檻</td>
+  <td>模擬或實體事件觸發</td>
+  <td>加入冷卻時間</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>單腳站立、紙模型</td>
+  <td>重心、支撐面</td>
+  <td>解釋跌倒原因</td>
+  <td>改變質量分布</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>選擇地面/帽子</td>
+  <td>單變因、測試</td>
+  <td>提出研究問題及一個小實驗</td>
+  <td>模擬摩擦，保留失敗</td>
+</tr>
+</tbody>
+</table></div>
+<h2>18 週高中自主學習</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>週</th>
+  <th>主題</th>
+  <th>交付成果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>影片與探索</td>
+  <td>興趣動機</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>模擬操作</td>
+  <td>短影片</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>關節自由度</td>
+  <td>結構圖</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>感測與控制</td>
+  <td>互動程式</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>Python／MakeCode</td>
+  <td>第一個程式</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>馬達</td>
+  <td>單關節測試</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>CAD 與列印</td>
+  <td>模型或實物</td>
+</tr>
+<tr>
+  <td>8</td>
+  <td>重心與平衡</td>
+  <td>物理觀察</td>
+</tr>
+<tr>
+  <td>9</td>
+  <td>選定一題</td>
+  <td>研究計畫</td>
+</tr>
+<tr>
+  <td>10</td>
+  <td>基準實驗</td>
+  <td>Baseline 原始數據</td>
+</tr>
+<tr>
+  <td>11</td>
+  <td>變因一</td>
+  <td>數據表</td>
+</tr>
+<tr>
+  <td>12</td>
+  <td>變因二或重複</td>
+  <td>數據表</td>
+</tr>
+<tr>
+  <td>13</td>
+  <td>分析改善</td>
+  <td>改良版本</td>
+</tr>
+<tr>
+  <td>14</td>
+  <td>重複驗證</td>
+  <td>成功率及變異</td>
+</tr>
+<tr>
+  <td>15</td>
+  <td>模擬／實機整合</td>
+  <td>最終作品</td>
+</tr>
+<tr>
+  <td>16</td>
+  <td>統計</td>
+  <td>圖表與限制</td>
+</tr>
+<tr>
+  <td>17</td>
+  <td>報告</td>
+  <td>學習歷程草稿</td>
+</tr>
+<tr>
+  <td>18</td>
+  <td>展示及問答</td>
+  <td>簡報、反思</td>
+</tr>
+</tbody>
+</table></div>
+<h2>趣味應用（挑戰構想，非全為原生功能）</h2>
+<p>機器寵物打招呼、舞蹈、踢球、溜冰、英文陪讀、積木分類、迷宮救援、家庭生活小幫手、植物照顧、機器人運動會。先選不需 AI 訓練的版本，再增加挑戰。例如足球可先手控，再自動瞄準；舞蹈可先固定動作，再依音樂節奏；陪讀先固定問答，再加語音辨識。</p>
+<h2>核心學科對應</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>問題</th>
+  <th>知識</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>為何跌倒</td>
+  <td>重心、力矩、支撐面</td>
+</tr>
+<tr>
+  <td>為何動作有快慢</td>
+  <td>角度、速度、加速度</td>
+</tr>
+<tr>
+  <td>為何馬達發熱</td>
+  <td>電流、功率、效率</td>
+</tr>
+<tr>
+  <td>為何抖動</td>
+  <td>回饋、PID、延遲</td>
+</tr>
+<tr>
+  <td>為何地面改變步態</td>
+  <td>摩擦、接觸</td>
+</tr>
+<tr>
+  <td>如何看到物體</td>
+  <td>像素、顏色、視覺</td>
+</tr>
+<tr>
+  <td>AI 如何學習</td>
+  <td>Reward、Policy、資料</td>
+</tr>
+<tr>
+  <td>為何實機失敗</td>
+  <td>模型誤差、校正、Sim-to-Real</td>
+</tr>
+</tbody>
+</table></div>
+<h2>教師準備與評量</h2>
+<p>提前確認每個連結、瀏覽器與硬體可操作，建立離線備援。評量建議：理解 30%、過程與證據 30%、作品 20%、反思與表達 20%；不是正式校方規範。允許失敗且有證據的研究獲得好評。每週詢問興趣、困難、下次想做什麼，必要時降低難度。</p>
+</section>
+<section class="doc searchable" id="simulation" data-title="模擬器研究"><div class="eyebrow">RESEARCH NOTES / 05</div><p class="meta"><a href="sources/docs/research/SIMULATION.md">原始 Markdown ↗</a> · 研究草案</p><h2>模擬器整合研究（V4）</h2>
+<p>物理模擬、AI 訓練框架、控制中介層、Web UI 是不同層級。共同引擎不等於共同模型或相同 Python 套件版本。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>專案</th>
+  <th>物理模擬候選</th>
+  <th>訓練／整合</th>
+  <th>目前證據與限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>ESP32/micro:bit</td>
+  <td>Wokwi／MakeCode</td>
+  <td>韌體</td>
+  <td>非完整機器人物理</td>
+</tr>
+<tr>
+  <td>自製小車</td>
+  <td>Gazebo，先用 TurtleBot3</td>
+  <td>ROS 2/Nav2</td>
+  <td>未選定車款</td>
+</tr>
+<tr>
+  <td>SO-101</td>
+  <td>MuJoCo／Gazebo</td>
+  <td>LeRobot</td>
+  <td>官方與社群不同實作</td>
+</tr>
+<tr>
+  <td>MicroDuck</td>
+  <td>MuJoCo</td>
+  <td>MjLab/PPO</td>
+  <td>上游入口，待執行</td>
+</tr>
+<tr>
+  <td>MicroDuck Replica</td>
+  <td>MuJoCo 候選</td>
+  <td>Training Studio</td>
+  <td>改版模型需驗證</td>
+</tr>
+<tr>
+  <td>JoyandAI OpenMicroDuck</td>
+  <td>待確認</td>
+  <td>待確認</td>
+  <td>不與其他同名 repo 混淆</td>
+</tr>
+<tr>
+  <td>XGO-Duck</td>
+  <td>MuJoCo</td>
+  <td>RL</td>
+  <td>待執行</td>
+</tr>
+<tr>
+  <td>Open Duck Mini V2</td>
+  <td>MuJoCo</td>
+  <td>Playground</td>
+  <td>待執行</td>
+</tr>
+<tr>
+  <td>小小白</td>
+  <td>MuJoCo</td>
+  <td>MjLab/ONNX</td>
+  <td>Web dev 不等於物理模擬</td>
+</tr>
+<tr>
+  <td>LeKiwi</td>
+  <td>MuJoCo／Gazebo</td>
+  <td>社群整合</td>
+  <td>模型不等於完整控制</td>
+</tr>
+<tr>
+  <td>XLeRobot</td>
+  <td>MuJoCo Web／ManiSkill</td>
+  <td>操作學習</td>
+  <td>ManiSkill 使用不同物理後端，非 MuJoCo 同義</td>
+</tr>
+<tr>
+  <td>Reachy Mini</td>
+  <td>上游模擬方案待核對</td>
+  <td>Python</td>
+  <td>待驗證</td>
+</tr>
+<tr>
+  <td>HopeJR</td>
+  <td>URDF 候選</td>
+  <td>LeRobot</td>
+  <td>未核實完整流程</td>
+</tr>
+<tr>
+  <td>ESP32 球形機器人</td>
+  <td>未找到專用</td>
+  <td>自行建模</td>
+  <td>未查到不表示不存在</td>
+</tr>
+<tr>
+  <td>AI 農夫</td>
+  <td>自行定義</td>
+  <td>數值模擬</td>
+  <td>未定義硬體</td>
+</tr>
+</tbody>
+</table></div>
+<h2>操作入口（前期收錄，尚未本機驗證）</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>平台</th>
+  <th>連結</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>MicroDuck Sandbox</td>
+  <td><a href="https://huggingface.co/spaces/pollen-robotics/microduck-simulator">線上</a></td>
+</tr>
+<tr>
+  <td>MicroDuck Arena</td>
+  <td><a href="https://huggingface.co/spaces/pollen-robotics/microduck-arena">線上</a></td>
+</tr>
+<tr>
+  <td>MicroDuck RL</td>
+  <td><a href="https://github.com/pollen-robotics/microduck_rl">GitHub</a></td>
+</tr>
+<tr>
+  <td>MicroDuck Challenges</td>
+  <td><a href="https://github.com/pollen-robotics/microduck-challenges">GitHub</a></td>
+</tr>
+<tr>
+  <td>小小白</td>
+  <td><a href="https://github.com/AI-FanGe/A-MicroRobot-that-can-Rollerskate">GitHub</a></td>
+</tr>
+<tr>
+  <td>SO-101 社群網頁</td>
+  <td><a href="https://isaka1022.github.io/so101-sim2real/simulator/">模擬器</a></td>
+</tr>
+<tr>
+  <td>SO-101 LeRobot</td>
+  <td><a href="https://huggingface.co/lerobot/so101-tabletop-mujoco">環境</a></td>
+</tr>
+<tr>
+  <td>LeKiwi</td>
+  <td><a href="https://github.com/SIGRobotics-UIUC/LeKiwi-sim">模型</a> · <a href="https://github.com/Ekumen-OS/lekiwi">社群</a> · <a href="https://github.com/mohmedatwa/LeKiwi_GazeboSim">Gazebo</a></td>
+</tr>
+<tr>
+  <td>XLeRobot</td>
+  <td><a href="https://vector-wangel.github.io/MuJoCo-GS-Web/">網頁</a> · <a href="https://xlerobot.readthedocs.io/en/latest/simulation/">文件</a></td>
+</tr>
+<tr>
+  <td>XGO-Duck</td>
+  <td><a href="https://github.com/LuwuDynamics/xgoduck_rl">RL</a></td>
+</tr>
+<tr>
+  <td>Open Duck Mini</td>
+  <td><a href="https://github.com/apirrone/Open_Duck_Playground">Playground</a></td>
+</tr>
+<tr>
+  <td>TurtleBot3</td>
+  <td><a href="https://docs.robotis.com/docs/systems/turtlebot3/simulation/gazebo_simulation/">Gazebo</a></td>
+</tr>
+<tr>
+  <td>電子</td>
+  <td><a href="https://wokwi.com/">Wokwi</a> · <a href="https://makecode.microbit.org/">MakeCode</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>技術分層</h2>
+<p>MJCF/URDF + mesh + 質量慣量 + 摩擦 + 馬達 → MuJoCo/Gazebo 物理 → MjLab、LeRobot、ROS 2 等訓練或控制框架 → 任務與 UI。STL 只有幾何，不是完整物理模型。MuJoCo CPU viewer 可做基礎觀察；GPU Warp/MjLab 用於平行訓練；Gazebo 適合 ROS 2 與導航；Isaac Sim/Lab 屬選修、需核對硬體規格。</p>
+<p><a href="https://mujoco.org/">MuJoCo</a> · <a href="https://github.com/mujocolab/mjlab">MjLab</a> · <a href="https://gazebosim.org/">Gazebo</a> · <a href="https://github.com/haosulab/ManiSkill">ManiSkill</a> · <a href="https://github.com/isaac-sim/IsaacLab">Isaac Lab</a></p>
+<h2>教師進階實驗（候選指令，不保證當前版本有效）</h2>
+<p>MicroDuck：clone <code>https://github.com/pollen-robotics/microduck_rl</code>，讀 README、鎖定 commit、建立專用 uv 環境，再嘗試 <code>uv sync</code> 及 <code>uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 256</code>。小小白：clone 上游，在 xiaoxiaobai 子目錄檢查 <code>make api-dev</code>（介面）、<code>make sim</code>（物理）；在 mjlab_xiaoxiaobai 檢查 <code>uv run train Mjlab-Velocity-Xiaoxiaobai --env.scene.num-envs 256</code>。不要在學生第一堂現場安裝；若指令已改，依鎖定版本文件更新。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th style="text-align:right">平行環境</th>
+  <th>VRAM</th>
+  <th>功耗</th>
+  <th>steps/s</th>
+  <th>訓練時間</th>
+  <th>成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right">256</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td style="text-align:right">512</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td style="text-align:right">1024</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td style="text-align:right">2048</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td style="text-align:right">4096</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+</tbody>
+</table></div>
+<p>記錄 OS、GPU、driver、Python、commit、seed、步數、模型版本、peak VRAM；先小規模跑通，不宣稱訓練時間。ONNX 部署須核對輸入正規化、動作順序、頻率、致動器與實機安全。不同專案用獨立虛擬環境。</p>
+<h2>統一平台構想</h2>
+<p>Web UI／Agent → Observe/Act/Reset/Evaluate → robot-specific Adapter → simulation 或 real hardware。先共用任務與測試記錄格式，再考慮 API；不要把瀏覽器的 2D 教具當成 MuJoCo 或實機控制器。SIL、HIL、UT/IT、rosbag2、OTel 皆為進階研究。</p>
+</section>
+<section class="doc searchable" id="roadmap" data-title="六個月技術路線"><div class="eyebrow">RESEARCH NOTES / 06</div><p class="meta"><a href="sources/docs/research/ROADMAP.md">原始 Markdown ↗</a> · 研究草案</p><h2>原始六個月技術路線（V1）</h2>
+<p>研究起點：Ronin 的 <a href="https://technologiee.substack.com/p/how-to-become-a-robotics-engineer">How to become a Robotics Engineer in 6 months (RESOURCES)</a>。前期對話定位的 <a href="https://x.com/DeRonin_/status/2095180126359105955">X 貼文</a> 與 <a href="https://agientry.com/en/articles/robotics-engineer-six-month-roadmap">編輯版本</a> 為待重新核對的來源。此處為原創摘要及教育改編，不是全文翻譯或作者授權課程。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>月</th>
+  <th>成人工程路線</th>
+  <th>國高中改編</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>電路、Python、Linux、Git、量測</td>
+  <td>影片、MicroDuck、MakeCode、簡單感測</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>MCU、ESP32、PWM、Encoder、PID</td>
+  <td>單關節、兩輪車、觀察平衡</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>CAD、3D 列印、SO-101</td>
+  <td>客製化零件、機械臂模擬</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>ROS 2 Jazzy、Gazebo Harmonic、Nav2、SLAM</td>
+  <td>選修導航；雙足模擬實驗</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td>FK/IK、控制、OpenCV、MoveIt 2</td>
+  <td>單變因實驗、物體分類或步態</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>LeRobot、ACT、RL、VLA、MuJoCo</td>
+  <td>選修 AI 訓練、展示與反思</td>
+</tr>
+</tbody>
+</table></div>
+<h2>技術共同基礎</h2>
+<p>感測 → 狀態估計 → 決策 → 控制 → 致動 → 回饋。馬達需區分一般 PWM servo、帶 encoder 的 DC 馬達、串列智慧 servo。FK/IK 是關節與末端位置的映射，動力學則考慮力與運動。RL 從獎勵學策略，模仿學習從示範資料學策略，兩者不等於大型語言模型。</p>
+<h2>工程延伸（教師／進階學生）</h2>
+<p>需求 → 設計 → 實作 → UT → IT → SIL → HIL → 實機驗收；每一階段定義輸入、輸出、驗收條件。未來可研究 rosbag2、OpenTelemetry、AI Agent 自動化、可重現實驗與跨機器人 Adapter，先不列為國中必修。</p>
+</section>
+<section class="doc searchable" id="research-doc" data-title="研究題庫文件"><div class="eyebrow">RESEARCH NOTES / 07</div><p class="meta"><a href="sources/docs/research/RESEARCH_BACKLOG.md">原始 Markdown ↗</a> · 研究草案</p><h2>32 個進階研究題目</h2>
+<p>每題皆為候選，非實測成果。選一題，先做基準與小實驗，避免一次改多個變因。涉及電池、馬達及真人研究先由成人／教師審查。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>類別</th>
+  <th>題目</th>
+  <th>初步方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R01</td>
+  <td>物理與機械</td>
+  <td>重心位置對行走穩定性的影響</td>
+  <td>固定 policy，改變質量位置，測成功率</td>
+</tr>
+<tr>
+  <td>R02</td>
+  <td>物理與機械</td>
+  <td>摩擦係數與跌倒機率</td>
+  <td>固定 policy、距離與速度，改變摩擦，測成功率</td>
+</tr>
+<tr>
+  <td>R03</td>
+  <td>物理與機械</td>
+  <td>3D 列印填充率與機器人重量</td>
+  <td>列印同一零件，量測重量與變形</td>
+</tr>
+<tr>
+  <td>R04</td>
+  <td>物理與機械</td>
+  <td>不同腳掌材料的防滑效果</td>
+  <td>固定載重，測滑動距離或摩擦</td>
+</tr>
+<tr>
+  <td>R05</td>
+  <td>物理與機械</td>
+  <td>腿部長度與行走效率</td>
+  <td>模擬改變腿長，測速度與能耗</td>
+</tr>
+<tr>
+  <td>R06</td>
+  <td>物理與機械</td>
+  <td>滑輪直徑與滑行距離</td>
+  <td>固定坡度，測滑行距離（先模擬）</td>
+</tr>
+<tr>
+  <td>R07</td>
+  <td>電子與控制</td>
+  <td>不同 PID 參數的控制效果</td>
+  <td>單關節或虛擬系統，測超調與整定時間</td>
+</tr>
+<tr>
+  <td>R08</td>
+  <td>電子與控制</td>
+  <td>馬達電流與動作複雜度</td>
+  <td>量測安全範圍內動作電流與溫升</td>
+</tr>
+<tr>
+  <td>R09</td>
+  <td>電子與控制</td>
+  <td>電池電壓與步態穩定性</td>
+  <td>僅模擬或成人審查的穩壓設備，測穩定性</td>
+</tr>
+<tr>
+  <td>R10</td>
+  <td>電子與控制</td>
+  <td>Wi-Fi 延遲對遠端操作的影響</td>
+  <td>模擬延遲，測任務時間與錯誤</td>
+</tr>
+<tr>
+  <td>R11</td>
+  <td>電子與控制</td>
+  <td>IMU 感測器的誤差與校正</td>
+  <td>固定姿勢多次讀取，估偏差</td>
+</tr>
+<tr>
+  <td>R12</td>
+  <td>電子與控制</td>
+  <td>不同動作的能源消耗比較</td>
+  <td>固定任務比較能耗</td>
+</tr>
+<tr>
+  <td>R13</td>
+  <td>人工智慧</td>
+  <td>傳統控制與強化學習比較</td>
+  <td>同一任務比較基準控制與 RL</td>
+</tr>
+<tr>
+  <td>R14</td>
+  <td>人工智慧</td>
+  <td>Reward 設計如何影響機器鴨行為</td>
+  <td>固定環境與 seed 比較 reward</td>
+</tr>
+<tr>
+  <td>R15</td>
+  <td>人工智慧</td>
+  <td>AI 模型訓練時間與成功率</td>
+  <td>固定評估集比較 checkpoint</td>
+</tr>
+<tr>
+  <td>R16</td>
+  <td>人工智慧</td>
+  <td>平行模擬數量與訓練效率</td>
+  <td>固定硬體測 steps/s、VRAM</td>
+</tr>
+<tr>
+  <td>R17</td>
+  <td>人工智慧</td>
+  <td>跌倒後自動站立的策略訓練</td>
+  <td>比較復原成功率與時間</td>
+</tr>
+<tr>
+  <td>R18</td>
+  <td>人工智慧</td>
+  <td>機器鴨足球射門成功率</td>
+  <td>固定球位置，測射門命中率</td>
+</tr>
+<tr>
+  <td>R19</td>
+  <td>人工智慧</td>
+  <td>Sim-to-Real 的誤差分析</td>
+  <td>比較相同指令的模擬與實機軌跡</td>
+</tr>
+<tr>
+  <td>R20</td>
+  <td>人工智慧</td>
+  <td>機械手臂模仿學習的資料集品質</td>
+  <td>固定任務比較示範數量與品質</td>
+</tr>
+<tr>
+  <td>R21</td>
+  <td>人機互動與生活應用</td>
+  <td>不同機器人表情對使用者感受的影響</td>
+  <td>匿名自願問卷，先教師倫理審查</td>
+</tr>
+<tr>
+  <td>R22</td>
+  <td>人機互動與生活應用</td>
+  <td>機器人英文陪讀與學習動機</td>
+  <td>匿名學習前後測，避免宣稱因果</td>
+</tr>
+<tr>
+  <td>R23</td>
+  <td>人機互動與生活應用</td>
+  <td>語音指令與動作控制整合</td>
+  <td>固定指令集，測辨識與動作成功率</td>
+</tr>
+<tr>
+  <td>R24</td>
+  <td>人機互動與生活應用</td>
+  <td>植物照顧機器人</td>
+  <td>記錄土壤濕度與控制事件</td>
+</tr>
+<tr>
+  <td>R25</td>
+  <td>人機互動與生活應用</td>
+  <td>多隻機器鴨的合作與競賽</td>
+  <td>模擬兩隻鴨子協作，測完成率</td>
+</tr>
+<tr>
+  <td>R26</td>
+  <td>人機互動與生活應用</td>
+  <td>機器人舞蹈動作設計</td>
+  <td>比較節奏同步誤差</td>
+</tr>
+<tr>
+  <td>R27</td>
+  <td>人機互動與生活應用</td>
+  <td>適合國高中生的機器人教學方式</td>
+  <td>試教觀察與匿名回饋</td>
+</tr>
+<tr>
+  <td>R28</td>
+  <td>工程與系統整合</td>
+  <td>跨機器人的統一模擬平台</td>
+  <td>以兩種模型實作同一任務介面</td>
+</tr>
+<tr>
+  <td>R29</td>
+  <td>工程與系統整合</td>
+  <td>AI Agent 自動化機器人測試</td>
+  <td>固定測試集比較自動化覆蓋率</td>
+</tr>
+<tr>
+  <td>R30</td>
+  <td>工程與系統整合</td>
+  <td>機器人安全性及錯誤恢復</td>
+  <td>模擬故障注入與安全停止</td>
+</tr>
+<tr>
+  <td>R31</td>
+  <td>工程與系統整合</td>
+  <td>跨機器人 BOM 與馬達共用性</td>
+  <td>逐項核對電壓、尺寸、協定及價格</td>
+</tr>
+<tr>
+  <td>R32</td>
+  <td>工程與系統整合</td>
+  <td>模擬器與實機的測試資料比較</td>
+  <td>統一時間戳與指標比較兩環境</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="doc searchable" id="portfolio" data-title="升學與安全"><div class="eyebrow">RESEARCH NOTES / 08</div><p class="meta"><a href="sources/docs/learning/PORTFOLIO_SAFETY.md">原始 Markdown ↗</a> · 研究草案</p><h2>升學、研究倫理與安全</h2>
+<p>升學是自然累積的成果，而非每一堂的壓力。依實際申請年度的 <a href="https://www.jbcrc.edu.tw/">大學招聯會</a> 與校系指引查核，不保證加分或錄取。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>科系</th>
+  <th>專題方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>資工／AI</td>
+  <td>RL、演算法、視覺、資料</td>
+</tr>
+<tr>
+  <td>電機</td>
+  <td>感測、韌體、馬達、PID</td>
+</tr>
+<tr>
+  <td>機械</td>
+  <td>CAD、步態、重心、材料</td>
+</tr>
+<tr>
+  <td>工業設計</td>
+  <td>表情、外殼、使用者體驗</td>
+</tr>
+<tr>
+  <td>教育／語言</td>
+  <td>英文陪讀、學習動機</td>
+</tr>
+<tr>
+  <td>生物／環境</td>
+  <td>智慧植物照顧</td>
+</tr>
+<tr>
+  <td>心理／認知</td>
+  <td>人機互動（需倫理審查）</td>
+</tr>
+<tr>
+  <td>資管</td>
+  <td>系統、Dashboard、資料分析</td>
+</tr>
+</tbody>
+</table></div>
+<h2>報告與證據</h2>
+<p>動機、背景、研究問題、方法、過程、數據、失敗、改善、結論與限制、反思、未來工作、參考資料。保留原始 CSV、圖片、commit、影片與實驗紀錄；標示本人、同學、家長及 AI 貢獻。不要虛構成功率。公開版移除學生姓名、學校、臉部、聲音、住址、識別碼與 API key。</p>
+<h2>教授面試練習</h2>
+<ol>
+<li>為什麼選機器鴨？</li>
+<li>和原版開源專案有什麼差異？</li>
+<li>最大的失敗？如何解決？</li>
+<li>重心如何影響平衡？</li>
+<li>模擬成功為何實機失敗？</li>
+<li>如何控制變因與重現？</li>
+<li>何者本人完成，何者 AI 或成人協助？</li>
+<li>再有三個月要改善什麼？</li>
+</ol>
+<h2>安全守則（成人負責先驗收）</h2>
+<ul>
+<li>不自行組裝未驗證鋰電池或高電流供電。用原廠匹配電源與充電器，防短路、過熱、過流。</li>
+<li>焊接及 3D 列印由成人監督，通風、防燙；馬達先固定、限速限力、保留急停，遠離夾點、桌邊及寵物。</li>
+<li>雙足先低風險支撐或模擬，不用手接正在跌落的機器人。滑輪測試隔離人群。</li>
+<li>相機、麥克風與對話不收集未成年人私人資料；外部 AI 服務先確認家長／校方同意、年齡及隱私條款。</li>
+<li>長輩陪伴或無障礙研究只做原型，不用作醫療、照護或安全裝置。涉及真人研究先由教師審查倫理、同意及匿名化。</li>
+<li>尊重第三方軟體、模型、影片授權。小小白前期摘要軟體 GPLv3、硬體 CC BY-NC-SA 4.0，需依鎖定版本原始 LICENSE 核實。本站不轉載外部素材。</li>
+</ul>
+</section>
+<section class="doc searchable" id="experiment-doc" data-title="結案模板"><div class="eyebrow">RESEARCH NOTES / 09</div><p class="meta"><a href="sources/docs/templates/EXPERIMENT.md">原始 Markdown ↗</a> · 研究草案</p><h2>實驗及結案模板</h2>
+<h2>範例：地面摩擦係數與機器鴨穩定性</h2>
+<p>問題：固定模型、速度、距離時，摩擦係數是否影響成功率？假設：不同摩擦設定可能改變步態；方向不預設。操作變因：模擬地面摩擦係數 0.2、0.4、0.6、0.8、1.0（規劃值）。固定初始姿態、模型 commit、policy、指令速度、距離、時間上限；定義成功為在期限內達到指定距離且無跌倒，正式測試前鎖定判定方式。每組先 10 次，固定並保存成對 seed 或隨機化順序；必要時增加次數。記錄失敗與異常，不事後移除不利資料。真實地面材質與模擬摩擦係數不可未量測就畫等號。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>摩擦係數</th>
+  <th style="text-align:right">計畫次數</th>
+  <th>成功次數</th>
+  <th>跌倒</th>
+  <th>時間</th>
+  <th>成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>0.2</td>
+  <td style="text-align:right">10</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td>0.4</td>
+  <td style="text-align:right">10</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td>0.6</td>
+  <td style="text-align:right">10</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td>0.8</td>
+  <td style="text-align:right">10</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+<tr>
+  <td>1.0</td>
+  <td style="text-align:right">10</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+  <td>待測</td>
+</tr>
+</tbody>
+</table></div>
+<h2>單次實驗紀錄</h2>
+<p>日期：待填；研究者代號（私人）：待填；研究問題：待填；平台／OS／commit／模型 SHA：待填；seed、指令、設定：待填；量測方法及單位：待填；預先定義成功與排除規則：待填；原始資料路徑：待填；異常及原因：待填；個人與 AI 貢獻：待填；下一步：待填。</p>
+<p>CSV 欄位：trial_id, condition, seed, success, falls, duration_s, distance_m, version, quality_flag, note。成功率＝成功數/有效試驗數；缺值不當零，報告無效試驗。可畫成功率柱圖、時間箱型圖、跌倒率；樣本少時避免過度推論。</p>
+<h2>結案報告</h2>
+<p>摘要（背景、目的、方法、真實結果、限制）；研究動機；文獻；問題與假設；實驗流程及變因；設備和版本；原始數據與圖表；失敗及改善；結論（支持／不支持／不能判定）；限制；個人貢獻及反思；未來研究；引用與附件。網站提供空白成功率輸入工具，資料下載 CSV 後由學生自行保存，不自動公開。</p>
+</section>
+<section class="doc searchable" id="todo-doc" data-title="TODO 文件"><div class="eyebrow">RESEARCH NOTES / 10</div><p class="meta"><a href="sources/TODO.md">原始 Markdown ↗</a> · 研究草案</p><h2>TODO 與研究驗收</h2>
+<p>目前全為待辦。網站勾選只表示個人進度，正式完成需要 PR 與證據。</p>
+<p>| ID | 優先 | 任務 | 驗收 | 狀態 |
+|---|---|---|---|---|---|
+| EDU-01 | P0 | 收集中文機器人影片 | 來源清單、作者、語言 | 待辦 |
+| EDU-02 | P0 | 逐部評估影片 | 實際播放、長度、適齡、備援 | 待辦 |
+| EDU-03 | P0 | 驗證線上模擬器 | 裝置與瀏覽器、操作截圖、可重現步驟 | 待辦 |
+| EDU-04 | P0 | 設計前 8 堂完整教案 | 每堂時程、成功條件、備援與材料 | 待辦 |
+| EDU-05 | P0 | 研究最容易成功的實體套件 | 版本、供貨、保固、操作與安全 | 待辦 |
+| EDU-06 | P1 | 國中高中分級課程 | 兩種難度試教回饋 | 待辦 |
+| EDU-07 | P1 | 互動 HTML 教材 | 可操作、可重現、手機驗收 | 待辦 |
+| EDU-08 | P1 | Master BOM 與採購 | 上游 commit、精確型號、切片、供電、含運報價 | 待辦 |
+| EDU-09 | P1 | 科學實驗與模板 | 空白數據、重現規則、圖表 | 待辦 |
+| EDU-10 | P1 | 大學備審指引 | 申請年度、官方校系文件 | 待辦 |
+| EDU-11 | P1 | 科展及競賽研究 | 主辦方規則、資格、日期 | 待辦 |
+| EDU-12 | P2 | MuJoCo/MjLab 教學環境 | 每 repo 獨立環境、benchmark | 待辦 |
+| EDU-13 | P2 | 完整 GitHub 教學網站 | 部署與手機驗收 | 待辦 |
+| EDU-14 | P2 | 學習動機及參與研究 | 試教、匿名回饋、教師審查 | 待辦 |
+| ENG-01 | P0 | 小小白電源安全阻擋 | 確認 XL330 子型號、電壓、電流分配，成人驗收 | 待辦 |
+| ENG-02 | P1 | MicroDuck 變體相容性 | XL330/HD1910/STS3215、CAD 與策略版本矩陣 | 待辦 |</p>
+</section>
+<section class="doc searchable" id="versions" data-title="版本紀錄"><div class="eyebrow">RESEARCH NOTES / 11</div><p class="meta"><a href="sources/CHANGELOG.md">原始 Markdown ↗</a> · 研究草案</p><h2>版本紀錄</h2>
+<h2>v0.1.0 — 2026-11-28（初始專案）</h2>
+<p>彙整既有對話中的 V1–V5，建立獨立 Markdown 文件、資料 JSON、靜態網站、互動學習工具、研究題庫與部署流程。原始對話版本為研究演進標記，不是假造 Git commits 或 releases。</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="可橫向捲動的表格"><table>
+<thead>
+<tr>
+  <th>研究版本</th>
+  <th>決策／新增</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>V1</td>
+  <td>六個月成人技術路線、電子、兩輪車、SO-101 BOM</td>
+</tr>
+<tr>
+  <td>V2</td>
+  <td>小小白、20 DOF、列印、RL 與電源阻擋</td>
+</tr>
+<tr>
+  <td>V3</td>
+  <td>MicroDuck 原版、DIY 變體、學習動機、零件生態</td>
+</tr>
+<tr>
+  <td>V4</td>
+  <td>模擬器矩陣、Simulation First、統一 Adapter 構想</td>
+</tr>
+<tr>
+  <td>V5</td>
+  <td>國高中、中文影音、五路線、18 週、32 題、升學</td>
+</tr>
+</tbody>
+</table></div>
+<p>本版沒有實機、訓練或學生試教成果。所有來源、價格與工具版本待更新，尤其小小白馬達供電及跨版本相容性。未來新增實驗需附證據與日期。</p>
+</section>
+<section class="doc searchable" id="maintain" data-title="維護指南"><div class="eyebrow">RESEARCH NOTES / 12</div><p class="meta"><a href="sources/CONTRIBUTING.md">原始 Markdown ↗</a> · 研究草案</p><h2>維護與交接指南</h2>
+<p>Markdown 是研究敘述的來源；data/lab.json 是路線、任務、BOM 試算及題庫的結構化來源；site/ 是生成產物。新增文件需加入 tools/build.py 的頁面索引。執行 build 並檢查 diff 後一起 commit。</p>
+<p>建議分支：main 保持可發布，research/主題、feat/功能分支透過 PR 審查。版本 v0.x 為研究／試教草案，v1.0 待實際課程驗證。每次更新 CHANGELOG，保留以前的資料與更正原因。TODO 的 P0/P1/P2 是優先順序，不是完成度；只有證據充分才標完成。網站個人勾選是本機進度，不能改變 repo 官方狀態。</p>
+<p>研究工作流程：提出問題 → 查官方與社群來源 → 區分來源／估算／假設／實測 → 列限制 → 實驗 → 保存數據和 commit → PR → 更新網站。不得把成人或 AI 成果當學生本人完成。公開 repo 不放私人紀錄、金鑰、受限制模型或未授權照片。未明確指定本專案授權，暫不擅自替作者選授權；第三方依上游條款。</p>
+<p>發布：建立 public repo，push main，GitHub Settings → Pages → GitHub Actions；workflow 驗證 build 並部署 site/。檢查 Actions 與 Pages URL。若 GitHub App 無 workflow 寫入權限，使用有授權的 Git CLI 或將 site/ 複製到 repo docs/ 專用部署目錄（避免覆蓋研究文件），再調整 Pages 設定。</p>
+</section><footer>My Little Robot Lab · v0.1.0 · 原創課程設計與示意插畫，第三方資源僅提供連結。此網站不使用追蹤器、不上傳個人進度。<br>學生資料請保留於私人環境；公開 repo 不收集個資。</footer></main><script id="lab-data" type="application/json">{"routes": [{"id": "A", "title": "由淺入深", "audience": "國中・零基礎", "summary": "從積木程式、感測器到小車", "steps": ["MakeCode 笑臉", "按鈕事件", "加速度感測", "單關節", "距離感測", "小車避障", "Python", "MicroDuck"]}, {"id": "B", "title": "深入淺出", "audience": "國高中・機器鴨愛好者", "summary": "先玩完整機器鴨，再拆解原理", "steps": ["模擬操作", "頭嘴關節", "走到目標", "招呼動作", "重心", "摩擦", "預訓練策略", "Reward"]}, {"id": "C", "title": "創客製造", "audience": "國高中・設計與組裝", "summary": "從角色外型到可動機械模組", "steps": ["角色設計", "CAD", "外殼修改", "列印量測", "單關節", "腿或手臂", "材料公差", "成果展示"]}, {"id": "D", "title": "AI 科學研究", "audience": "高中・數學與資訊", "summary": "從模擬和數據到強化學習", "steps": ["Python 繪圖", "MuJoCo", "預訓練策略", "摩擦實驗", "質量實驗", "MjLab", "Reward 比較", "Sim-to-Real"]}, {"id": "E", "title": "生活應用", "audience": "國高中・跨領域", "summary": "讓機器人幫忙解決生活問題", "steps": ["選擇問題", "需求定義", "選平台", "原型", "感測", "行為", "驗證", "成果展示"]}], "topics": [{"id": "R01", "group": "物理與機械", "title": "重心位置對行走穩定性的影響", "method": "固定 policy，改變質量位置，測成功率", "status": "候選"}, {"id": "R02", "group": "物理與機械", "title": "摩擦係數與跌倒機率", "method": "固定 policy、距離與速度，改變摩擦，測成功率", "status": "候選"}, {"id": "R03", "group": "物理與機械", "title": "3D 列印填充率與機器人重量", "method": "列印同一零件，量測重量與變形", "status": "候選"}, {"id": "R04", "group": "物理與機械", "title": "不同腳掌材料的防滑效果", "method": "固定載重，測滑動距離或摩擦", "status": "候選"}, {"id": "R05", "group": "物理與機械", "title": "腿部長度與行走效率", "method": "模擬改變腿長，測速度與能耗", "status": "候選"}, {"id": "R06", "group": "物理與機械", "title": "滑輪直徑與滑行距離", "method": "固定坡度，測滑行距離（先模擬）", "status": "候選"}, {"id": "R07", "group": "電子與控制", "title": "不同 PID 參數的控制效果", "method": "單關節或虛擬系統，測超調與整定時間", "status": "候選"}, {"id": "R08", "group": "電子與控制", "title": "馬達電流與動作複雜度", "method": "量測安全範圍內動作電流與溫升", "status": "候選"}, {"id": "R09", "group": "電子與控制", "title": "電池電壓與步態穩定性", "method": "僅模擬或成人審查的穩壓設備，測穩定性", "status": "候選"}, {"id": "R10", "group": "電子與控制", "title": "Wi-Fi 延遲對遠端操作的影響", "method": "模擬延遲，測任務時間與錯誤", "status": "候選"}, {"id": "R11", "group": "電子與控制", "title": "IMU 感測器的誤差與校正", "method": "固定姿勢多次讀取，估偏差", "status": "候選"}, {"id": "R12", "group": "電子與控制", "title": "不同動作的能源消耗比較", "method": "固定任務比較能耗", "status": "候選"}, {"id": "R13", "group": "人工智慧", "title": "傳統控制與強化學習比較", "method": "同一任務比較基準控制與 RL", "status": "候選"}, {"id": "R14", "group": "人工智慧", "title": "Reward 設計如何影響機器鴨行為", "method": "固定環境與 seed 比較 reward", "status": "候選"}, {"id": "R15", "group": "人工智慧", "title": "AI 模型訓練時間與成功率", "method": "固定評估集比較 checkpoint", "status": "候選"}, {"id": "R16", "group": "人工智慧", "title": "平行模擬數量與訓練效率", "method": "固定硬體測 steps/s、VRAM", "status": "候選"}, {"id": "R17", "group": "人工智慧", "title": "跌倒後自動站立的策略訓練", "method": "比較復原成功率與時間", "status": "候選"}, {"id": "R18", "group": "人工智慧", "title": "機器鴨足球射門成功率", "method": "固定球位置，測射門命中率", "status": "候選"}, {"id": "R19", "group": "人工智慧", "title": "Sim-to-Real 的誤差分析", "method": "比較相同指令的模擬與實機軌跡", "status": "候選"}, {"id": "R20", "group": "人工智慧", "title": "機械手臂模仿學習的資料集品質", "method": "固定任務比較示範數量與品質", "status": "候選"}, {"id": "R21", "group": "人機互動與生活應用", "title": "不同機器人表情對使用者感受的影響", "method": "匿名自願問卷，先教師倫理審查", "status": "候選"}, {"id": "R22", "group": "人機互動與生活應用", "title": "機器人英文陪讀與學習動機", "method": "匿名學習前後測，避免宣稱因果", "status": "候選"}, {"id": "R23", "group": "人機互動與生活應用", "title": "語音指令與動作控制整合", "method": "固定指令集，測辨識與動作成功率", "status": "候選"}, {"id": "R24", "group": "人機互動與生活應用", "title": "植物照顧機器人", "method": "記錄土壤濕度與控制事件", "status": "候選"}, {"id": "R25", "group": "人機互動與生活應用", "title": "多隻機器鴨的合作與競賽", "method": "模擬兩隻鴨子協作，測完成率", "status": "候選"}, {"id": "R26", "group": "人機互動與生活應用", "title": "機器人舞蹈動作設計", "method": "比較節奏同步誤差", "status": "候選"}, {"id": "R27", "group": "人機互動與生活應用", "title": "適合國高中生的機器人教學方式", "method": "試教觀察與匿名回饋", "status": "候選"}, {"id": "R28", "group": "工程與系統整合", "title": "跨機器人的統一模擬平台", "method": "以兩種模型實作同一任務介面", "status": "候選"}, {"id": "R29", "group": "工程與系統整合", "title": "AI Agent 自動化機器人測試", "method": "固定測試集比較自動化覆蓋率", "status": "候選"}, {"id": "R30", "group": "工程與系統整合", "title": "機器人安全性及錯誤恢復", "method": "模擬故障注入與安全停止", "status": "候選"}, {"id": "R31", "group": "工程與系統整合", "title": "跨機器人 BOM 與馬達共用性", "method": "逐項核對電壓、尺寸、協定及價格", "status": "候選"}, {"id": "R32", "group": "工程與系統整合", "title": "模擬器與實機的測試資料比較", "method": "統一時間戳與指標比較兩環境", "status": "候選"}], "tasks": [{"id": "EDU-01", "priority": "P0", "title": "收集中文機器人影片", "acceptance": "來源清單、作者、語言", "status": "待辦"}, {"id": "EDU-02", "priority": "P0", "title": "逐部評估影片", "acceptance": "實際播放、長度、適齡、備援", "status": "待辦"}, {"id": "EDU-03", "priority": "P0", "title": "驗證線上模擬器", "acceptance": "裝置與瀏覽器、操作截圖、可重現步驟", "status": "待辦"}, {"id": "EDU-04", "priority": "P0", "title": "設計前 8 堂完整教案", "acceptance": "每堂時程、成功條件、備援與材料", "status": "待辦"}, {"id": "EDU-05", "priority": "P0", "title": "研究最容易成功的實體套件", "acceptance": "版本、供貨、保固、操作與安全", "status": "待辦"}, {"id": "EDU-06", "priority": "P1", "title": "國中高中分級課程", "acceptance": "兩種難度試教回饋", "status": "待辦"}, {"id": "EDU-07", "priority": "P1", "title": "互動 HTML 教材", "acceptance": "可操作、可重現、手機驗收", "status": "待辦"}, {"id": "EDU-08", "priority": "P1", "title": "Master BOM 與採購", "acceptance": "上游 commit、精確型號、切片、供電、含運報價", "status": "待辦"}, {"id": "EDU-09", "priority": "P1", "title": "科學實驗與模板", "acceptance": "空白數據、重現規則、圖表", "status": "待辦"}, {"id": "EDU-10", "priority": "P1", "title": "大學備審指引", "acceptance": "申請年度、官方校系文件", "status": "待辦"}, {"id": "EDU-11", "priority": "P1", "title": "科展及競賽研究", "acceptance": "主辦方規則、資格、日期", "status": "待辦"}, {"id": "EDU-12", "priority": "P2", "title": "MuJoCo/MjLab 教學環境", "acceptance": "每 repo 獨立環境、benchmark", "status": "待辦"}, {"id": "EDU-13", "priority": "P2", "title": "完整 GitHub 教學網站", "acceptance": "部署與手機驗收", "status": "待辦"}, {"id": "EDU-14", "priority": "P2", "title": "學習動機及參與研究", "acceptance": "試教、匿名回饋、教師審查", "status": "待辦"}, {"id": "ENG-01", "priority": "P0", "title": "小小白電源安全阻擋", "acceptance": "確認 XL330 子型號、電壓、電流分配，成人驗收", "status": "待辦"}, {"id": "ENG-02", "priority": "P1", "title": "MicroDuck 變體相容性", "acceptance": "XL330/HD1910/STS3215、CAD 與策略版本矩陣", "status": "待辦"}], "budget": [{"name": "ESP32 基礎", "price": 1800, "default": true}, {"name": "兩輪車", "price": 2500, "default": false}, {"name": "SO-101", "price": 10000, "default": false}, {"name": "MicroDuck DIY", "price": 14000, "default": true}, {"name": "小小白", "price": 22000, "default": false}, {"name": "3D 印表機", "price": 7500, "default": false}]}</script><script src="app.js" defer></script></body></html>

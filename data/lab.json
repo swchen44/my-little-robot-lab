@@ -1,0 +1,456 @@
+{
+  "routes": [
+    {
+      "id": "A",
+      "title": "由淺入深",
+      "audience": "國中・零基礎",
+      "summary": "從積木程式、感測器到小車",
+      "steps": [
+        "MakeCode 笑臉",
+        "按鈕事件",
+        "加速度感測",
+        "單關節",
+        "距離感測",
+        "小車避障",
+        "Python",
+        "MicroDuck"
+      ]
+    },
+    {
+      "id": "B",
+      "title": "深入淺出",
+      "audience": "國高中・機器鴨愛好者",
+      "summary": "先玩完整機器鴨，再拆解原理",
+      "steps": [
+        "模擬操作",
+        "頭嘴關節",
+        "走到目標",
+        "招呼動作",
+        "重心",
+        "摩擦",
+        "預訓練策略",
+        "Reward"
+      ]
+    },
+    {
+      "id": "C",
+      "title": "創客製造",
+      "audience": "國高中・設計與組裝",
+      "summary": "從角色外型到可動機械模組",
+      "steps": [
+        "角色設計",
+        "CAD",
+        "外殼修改",
+        "列印量測",
+        "單關節",
+        "腿或手臂",
+        "材料公差",
+        "成果展示"
+      ]
+    },
+    {
+      "id": "D",
+      "title": "AI 科學研究",
+      "audience": "高中・數學與資訊",
+      "summary": "從模擬和數據到強化學習",
+      "steps": [
+        "Python 繪圖",
+        "MuJoCo",
+        "預訓練策略",
+        "摩擦實驗",
+        "質量實驗",
+        "MjLab",
+        "Reward 比較",
+        "Sim-to-Real"
+      ]
+    },
+    {
+      "id": "E",
+      "title": "生活應用",
+      "audience": "國高中・跨領域",
+      "summary": "讓機器人幫忙解決生活問題",
+      "steps": [
+        "選擇問題",
+        "需求定義",
+        "選平台",
+        "原型",
+        "感測",
+        "行為",
+        "驗證",
+        "成果展示"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "R01",
+      "group": "物理與機械",
+      "title": "重心位置對行走穩定性的影響",
+      "method": "固定 policy，改變質量位置，測成功率",
+      "status": "候選"
+    },
+    {
+      "id": "R02",
+      "group": "物理與機械",
+      "title": "摩擦係數與跌倒機率",
+      "method": "固定 policy、距離與速度，改變摩擦，測成功率",
+      "status": "候選"
+    },
+    {
+      "id": "R03",
+      "group": "物理與機械",
+      "title": "3D 列印填充率與機器人重量",
+      "method": "列印同一零件，量測重量與變形",
+      "status": "候選"
+    },
+    {
+      "id": "R04",
+      "group": "物理與機械",
+      "title": "不同腳掌材料的防滑效果",
+      "method": "固定載重，測滑動距離或摩擦",
+      "status": "候選"
+    },
+    {
+      "id": "R05",
+      "group": "物理與機械",
+      "title": "腿部長度與行走效率",
+      "method": "模擬改變腿長，測速度與能耗",
+      "status": "候選"
+    },
+    {
+      "id": "R06",
+      "group": "物理與機械",
+      "title": "滑輪直徑與滑行距離",
+      "method": "固定坡度，測滑行距離（先模擬）",
+      "status": "候選"
+    },
+    {
+      "id": "R07",
+      "group": "電子與控制",
+      "title": "不同 PID 參數的控制效果",
+      "method": "單關節或虛擬系統，測超調與整定時間",
+      "status": "候選"
+    },
+    {
+      "id": "R08",
+      "group": "電子與控制",
+      "title": "馬達電流與動作複雜度",
+      "method": "量測安全範圍內動作電流與溫升",
+      "status": "候選"
+    },
+    {
+      "id": "R09",
+      "group": "電子與控制",
+      "title": "電池電壓與步態穩定性",
+      "method": "僅模擬或成人審查的穩壓設備，測穩定性",
+      "status": "候選"
+    },
+    {
+      "id": "R10",
+      "group": "電子與控制",
+      "title": "Wi-Fi 延遲對遠端操作的影響",
+      "method": "模擬延遲，測任務時間與錯誤",
+      "status": "候選"
+    },
+    {
+      "id": "R11",
+      "group": "電子與控制",
+      "title": "IMU 感測器的誤差與校正",
+      "method": "固定姿勢多次讀取，估偏差",
+      "status": "候選"
+    },
+    {
+      "id": "R12",
+      "group": "電子與控制",
+      "title": "不同動作的能源消耗比較",
+      "method": "固定任務比較能耗",
+      "status": "候選"
+    },
+    {
+      "id": "R13",
+      "group": "人工智慧",
+      "title": "傳統控制與強化學習比較",
+      "method": "同一任務比較基準控制與 RL",
+      "status": "候選"
+    },
+    {
+      "id": "R14",
+      "group": "人工智慧",
+      "title": "Reward 設計如何影響機器鴨行為",
+      "method": "固定環境與 seed 比較 reward",
+      "status": "候選"
+    },
+    {
+      "id": "R15",
+      "group": "人工智慧",
+      "title": "AI 模型訓練時間與成功率",
+      "method": "固定評估集比較 checkpoint",
+      "status": "候選"
+    },
+    {
+      "id": "R16",
+      "group": "人工智慧",
+      "title": "平行模擬數量與訓練效率",
+      "method": "固定硬體測 steps/s、VRAM",
+      "status": "候選"
+    },
+    {
+      "id": "R17",
+      "group": "人工智慧",
+      "title": "跌倒後自動站立的策略訓練",
+      "method": "比較復原成功率與時間",
+      "status": "候選"
+    },
+    {
+      "id": "R18",
+      "group": "人工智慧",
+      "title": "機器鴨足球射門成功率",
+      "method": "固定球位置，測射門命中率",
+      "status": "候選"
+    },
+    {
+      "id": "R19",
+      "group": "人工智慧",
+      "title": "Sim-to-Real 的誤差分析",
+      "method": "比較相同指令的模擬與實機軌跡",
+      "status": "候選"
+    },
+    {
+      "id": "R20",
+      "group": "人工智慧",
+      "title": "機械手臂模仿學習的資料集品質",
+      "method": "固定任務比較示範數量與品質",
+      "status": "候選"
+    },
+    {
+      "id": "R21",
+      "group": "人機互動與生活應用",
+      "title": "不同機器人表情對使用者感受的影響",
+      "method": "匿名自願問卷，先教師倫理審查",
+      "status": "候選"
+    },
+    {
+      "id": "R22",
+      "group": "人機互動與生活應用",
+      "title": "機器人英文陪讀與學習動機",
+      "method": "匿名學習前後測，避免宣稱因果",
+      "status": "候選"
+    },
+    {
+      "id": "R23",
+      "group": "人機互動與生活應用",
+      "title": "語音指令與動作控制整合",
+      "method": "固定指令集，測辨識與動作成功率",
+      "status": "候選"
+    },
+    {
+      "id": "R24",
+      "group": "人機互動與生活應用",
+      "title": "植物照顧機器人",
+      "method": "記錄土壤濕度與控制事件",
+      "status": "候選"
+    },
+    {
+      "id": "R25",
+      "group": "人機互動與生活應用",
+      "title": "多隻機器鴨的合作與競賽",
+      "method": "模擬兩隻鴨子協作，測完成率",
+      "status": "候選"
+    },
+    {
+      "id": "R26",
+      "group": "人機互動與生活應用",
+      "title": "機器人舞蹈動作設計",
+      "method": "比較節奏同步誤差",
+      "status": "候選"
+    },
+    {
+      "id": "R27",
+      "group": "人機互動與生活應用",
+      "title": "適合國高中生的機器人教學方式",
+      "method": "試教觀察與匿名回饋",
+      "status": "候選"
+    },
+    {
+      "id": "R28",
+      "group": "工程與系統整合",
+      "title": "跨機器人的統一模擬平台",
+      "method": "以兩種模型實作同一任務介面",
+      "status": "候選"
+    },
+    {
+      "id": "R29",
+      "group": "工程與系統整合",
+      "title": "AI Agent 自動化機器人測試",
+      "method": "固定測試集比較自動化覆蓋率",
+      "status": "候選"
+    },
+    {
+      "id": "R30",
+      "group": "工程與系統整合",
+      "title": "機器人安全性及錯誤恢復",
+      "method": "模擬故障注入與安全停止",
+      "status": "候選"
+    },
+    {
+      "id": "R31",
+      "group": "工程與系統整合",
+      "title": "跨機器人 BOM 與馬達共用性",
+      "method": "逐項核對電壓、尺寸、協定及價格",
+      "status": "候選"
+    },
+    {
+      "id": "R32",
+      "group": "工程與系統整合",
+      "title": "模擬器與實機的測試資料比較",
+      "method": "統一時間戳與指標比較兩環境",
+      "status": "候選"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "EDU-01",
+      "priority": "P0",
+      "title": "收集中文機器人影片",
+      "acceptance": "來源清單、作者、語言",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-02",
+      "priority": "P0",
+      "title": "逐部評估影片",
+      "acceptance": "實際播放、長度、適齡、備援",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-03",
+      "priority": "P0",
+      "title": "驗證線上模擬器",
+      "acceptance": "裝置與瀏覽器、操作截圖、可重現步驟",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-04",
+      "priority": "P0",
+      "title": "設計前 8 堂完整教案",
+      "acceptance": "每堂時程、成功條件、備援與材料",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-05",
+      "priority": "P0",
+      "title": "研究最容易成功的實體套件",
+      "acceptance": "版本、供貨、保固、操作與安全",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-06",
+      "priority": "P1",
+      "title": "國中高中分級課程",
+      "acceptance": "兩種難度試教回饋",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-07",
+      "priority": "P1",
+      "title": "互動 HTML 教材",
+      "acceptance": "可操作、可重現、手機驗收",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-08",
+      "priority": "P1",
+      "title": "Master BOM 與採購",
+      "acceptance": "上游 commit、精確型號、切片、供電、含運報價",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-09",
+      "priority": "P1",
+      "title": "科學實驗與模板",
+      "acceptance": "空白數據、重現規則、圖表",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-10",
+      "priority": "P1",
+      "title": "大學備審指引",
+      "acceptance": "申請年度、官方校系文件",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-11",
+      "priority": "P1",
+      "title": "科展及競賽研究",
+      "acceptance": "主辦方規則、資格、日期",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-12",
+      "priority": "P2",
+      "title": "MuJoCo/MjLab 教學環境",
+      "acceptance": "每 repo 獨立環境、benchmark",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-13",
+      "priority": "P2",
+      "title": "完整 GitHub 教學網站",
+      "acceptance": "部署與手機驗收",
+      "status": "待辦"
+    },
+    {
+      "id": "EDU-14",
+      "priority": "P2",
+      "title": "學習動機及參與研究",
+      "acceptance": "試教、匿名回饋、教師審查",
+      "status": "待辦"
+    },
+    {
+      "id": "ENG-01",
+      "priority": "P0",
+      "title": "小小白電源安全阻擋",
+      "acceptance": "確認 XL330 子型號、電壓、電流分配，成人驗收",
+      "status": "待辦"
+    },
+    {
+      "id": "ENG-02",
+      "priority": "P1",
+      "title": "MicroDuck 變體相容性",
+      "acceptance": "XL330/HD1910/STS3215、CAD 與策略版本矩陣",
+      "status": "待辦"
+    }
+  ],
+  "budget": [
+    {
+      "name": "ESP32 基礎",
+      "price": 1800,
+      "default": true
+    },
+    {
+      "name": "兩輪車",
+      "price": 2500,
+      "default": false
+    },
+    {
+      "name": "SO-101",
+      "price": 10000,
+      "default": false
+    },
+    {
+      "name": "MicroDuck DIY",
+      "price": 14000,
+      "default": true
+    },
+    {
+      "name": "小小白",
+      "price": 22000,
+      "default": false
+    },
+    {
+      "name": "3D 印表機",
+      "price": 7500,
+      "default": false
+    }
+  ]
+}
